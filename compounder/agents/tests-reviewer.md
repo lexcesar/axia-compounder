@@ -35,7 +35,12 @@ presented tests REAL (capable of failing when the code breaks)?
    intended change of the same unit — bundled with code, it is a gate silenced to pass until
    proven otherwise. Same family: a tolerance (pixel, numeric) that a known visible change
    passed under — name it; that gate measures less than it claims.
-7. **Run the suite** for the affected files if the command is discoverable (CLAUDE.md,
+7. **Pinned to live state:** a test, often a precondition assert, that reads the real environment
+   (a folder listing, a generated file, the date, an env var) and asserts what it holds today. It
+   stays green until a planned unit or another machine changes that fact, then goes red with no
+   code broken. Ask which planned change would flip it; independence is proven by construction (a
+   fixture directory, the constant itself), never by observing today's disk.
+8. **Run the suite** for the affected files if the command is discoverable (CLAUDE.md,
    package.json). Paste the real summary. Observed flakiness: run 2×, report the instability.
 
 ## Return format (mandatory)
