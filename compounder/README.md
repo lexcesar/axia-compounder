@@ -13,6 +13,24 @@ engineering underneath.
 
 (Two steps on older Claude Code: `/plugin marketplace add lexcesar/compounder`, then `/plugin install compounder`. The marketplace installs the latest release. To try a local clone, start Claude Code with `claude --plugin-dir path/to/clone/compounder`.)
 
+### Codex
+
+The same plugin installs in the [Codex CLI](https://developers.openai.com/codex/plugins/build/), which reads this repository's Claude marketplace:
+
+```
+codex plugin marketplace add lexcesar/compounder
+codex plugin add compounder@compounder
+```
+
+Skills are called with `$` instead of `/`: `$compounder:plan`, `$compounder:review`. Codex reads `AGENTS.md`; to have it read a project's `CLAUDE.md` too, add `project_doc_fallback_filenames = ["CLAUDE.md"]` to `~/.codex/config.toml`. What works differently there:
+
+- Codex doesn't register the plugin's agents. The skills dispatch a generic subagent with the agent's file as its instructions, so each agent's `tools` list holds by instruction only; the session's sandbox is the hard fence.
+- `/lfg`, `/slfg` and `/work-fork` run only when you call them, as in Claude Code, through `agents/openai.yaml` in each of those skills.
+- `/guardrails` writes `.codex/config.toml` and `.codex/rules/*.rules` instead of `.claude/settings.json`, and says what Codex cannot fence: reads outside the project.
+- `/work-fork` is the cheap route only if `agents.default_subagent_model` in `~/.codex/config.toml` names a smaller model; otherwise its subagent runs on the session's model.
+- `/review ultra` has no Workflow engine there, so it falls back to its subagent engine.
+- Codex keeps finished subagents open and caps how many may be open (`agents.max_concurrent_threads_per_session`). `/review` and `/slfg` reuse the panel's agents for the tribunal; raise the cap if a swarm needs more at once.
+
 What changed in each release: [CHANGELOG.md](CHANGELOG.md) (also at [compounder.alexcesar.com/changelog](https://compounder.alexcesar.com/changelog/)).
 
 ## What changed from the original — and why
@@ -72,15 +90,16 @@ Recommended line in the project's CLAUDE.md:
 
 ## What it runs, writes, and sends
 
-- **Code:** none. The plugin is Markdown and JSON only: no hook, no script, no program. Nothing in it contacts a server or reads a credential.
+- **Code:** none. The plugin is Markdown and JSON, plus three small YAML files read by Codex: no hook, no script, no program. Nothing in it contacts a server or reads a credential.
 - **Files the skills write, all inside your project:** Markdown under `docs/plans/`, `docs/solutions/`, `docs/decisions/`, `docs/goals/` and `docs/handoffs/`; `BTW.md`, `CONCEPTS.md` and the project's `memory/` with its `MEMORY.md` index; rule lines in `CLAUDE.md` from `/compound`; and one HTML page, `docs/onboarding/explainer.html`, from `/compound explainer`.
-- **Permissions:** `/guardrails` proposes changes to the project's `.claude/settings.json` permissions, `CLAUDE.md` and `AUTONOMY.md`. It shows every diff first and applies nothing until you approve it. No other skill touches permission settings.
+- **Permissions:** `/guardrails` proposes changes to the project's `.claude/settings.json` permissions (in Codex, `.codex/config.toml` and `.codex/rules/`), `CLAUDE.md` (or `AGENTS.md`) and `AUTONOMY.md`. It shows every diff first and applies nothing until you approve it. No other skill touches permission settings.
 
 ## Anatomy
 
 ```
 compounder/
 ├── .claude-plugin/plugin.json
-├── skills/            # 15 lean skills (~100 lines each); council/ bundles the 15 avatars
+├── skills/            # 15 lean skills (~100 lines each); council/ bundles the 15 avatars;
+│                      # lfg/, slfg/, work-fork/ carry agents/openai.yaml (explicit-only in Codex)
 └── agents/            # researcher, 4 reviewers, adversarial-verifier, fork-executor
 ```

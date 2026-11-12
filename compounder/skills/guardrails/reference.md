@@ -49,6 +49,44 @@ nobody foresaw.
 **Defense in depth:** the same critical risk appears in ≥ 2 layers. Secrets: deny in settings
 (hard) + invariant in CLAUDE.md (doctrine) + `.gitignore` (out of git's reach).
 
+## Codex — same layers, other files
+Codex loads a project's `.codex/` files only after the user trusts the project.
+
+**1. `.codex/config.toml` + `.codex/rules/*.rules` — the rail.** The sandbox does most of it:
+`sandbox_mode = "workspace-write"` with `approval_policy = "on-request"` lets commands write
+inside the project only; network, writes elsewhere and writes to `.git` need an approval (so a
+commit asks, too). `read-only` suits review-only sessions. Command rules are Starlark
+`prefix_rule`s; the strictest match wins (`forbidden` > `prompt` > `allow`):
+```python
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Push only on an explicit order in this session",
+    match = ["git push origin main"],
+)
+prefix_rule(
+    pattern = ["rm", ["-rf", "-fr", "-r"]],
+    decision = "forbidden",
+    justification = "Recursive deletion is never automatic here",
+    match = ["rm -rf build", "rm -r dist"],
+    not_match = ["rm build.log"],
+)
+```
+Check every rule before proposing it:
+`codex execpolicy check --pretty --rules .codex/rules/project.rules -- git push origin main`.
+
+What Codex cannot fence, and the user must hear: reads. The sandbox lets commands read outside
+the project, and nothing like `Read(./.env)` exists — a rule on `cat .env` is bypassed by any
+other reader. Subagents inherit the session's sandbox, so no agent can be made read-only. Secrets
+there rest on the doctrine layer, `.gitignore`, and keeping them out of the project.
+
+**2. Hooks.** Codex has its own hooks, in another format; read its docs before proposing one.
+
+**3. `AGENTS.md`** is the file Codex reads; `CLAUDE.md` only through
+`project_doc_fallback_filenames = ["CLAUDE.md"]` in its config. Invariants go where the host reads.
+
+**4. `AUTONOMY.md`** — unchanged.
+
 ## Boundaries beyond permissions (frequently forgotten)
 - **Data:** what never leaves the machine (not in a subagent briefing, not in an external service
   prompt, not in an artifact URL)? PII, keys, production dumps.

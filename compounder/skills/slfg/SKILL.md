@@ -22,6 +22,12 @@ BEFORE firing.
    fan-outs below (pipeline per item, no unnecessary barriers).
 2. **Normal case (Opus/Sonnet/Haiku)** — subagent tool (`Task`/`Agent`): fire each wave's agents
    in ONE SINGLE message (multiple calls together = true parallelism). Never in series.
+   Host that doesn't register this plugin's agents: this skill explicitly asks for sub-agents —
+   each named agent below becomes a generic one (Codex: `spawn_agent`, `fork_turns="none"`)
+   whose message is the body of `../../agents/<name>.md` plus the brief; their `tools` lists then
+   bind by instruction only — say so in the report. Codex keeps finished sub-agents open and
+   caps how many may be open: give later waves to agents already open with `followup_task`
+   (a finding is never judged by the agent that found it) before spawning new ones.
 3. **No subagents** — become sequential `/lfg` and say so.
 
 ## Phase 1' — Swarm research (before the plan)

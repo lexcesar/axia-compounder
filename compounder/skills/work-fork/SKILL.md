@@ -15,7 +15,12 @@ executor's job is to execute and prove, not to decide scope.
 `compounder:fork-executor` (it is fenced by its own `tools` list and runs on Sonnet). Do not
 execute the plan yourself, and do not use any other agent type. Pass it, as its whole prompt,
 the brief below with `<PLAN>` replaced by `$ARGUMENTS` and `<WORK_SKILL>` replaced by
-`${CLAUDE_SKILL_DIR}/../work/SKILL.md`. When it returns, relay its envelope verbatim, then stop.
+`${CLAUDE_SKILL_DIR}/../work/SKILL.md` (the absolute path of the `work` skill next to this one).
+When it returns, relay its envelope verbatim, then stop.
+Host without that agent type: this skill explicitly asks for ONE generic sub-agent instead
+(Codex: `spawn_agent`, `fork_turns="none"`), its message = the body of
+`../../agents/fork-executor.md` followed by the brief. The fence is then the host's
+sandbox plus that file's rules, not a tools list — add one line saying so after the envelope.
 
 **Brief for the fork-executor:**
 

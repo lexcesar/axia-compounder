@@ -1,0 +1,5 @@
+# Read by Codex, ignored by Claude Code. Codex does not honor the SKILL.md key
+# `disable-model-invocation`, so this keeps the skill explicit-only there too:
+# it runs when called as $compounder:<name>, never because a task looks like it.
+policy:
+  allow_implicit_invocation: false

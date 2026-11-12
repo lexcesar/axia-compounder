@@ -20,31 +20,46 @@ Giant diff (>~1500 lines): review by area in rounds and say you did that.
 Dispatch the 4 reviewers in ONE single message (true parallelism), each with the scope + the goal
 of the change (1 sentence) + format instruction:
 `correctness-reviewer`, `security-reviewer`, `simplicity-reviewer`, `tests-reviewer`.
+Each is a file in this plugin's `agents/` folder (`../../agents/<name>.md` from this SKILL.md).
+This skill explicitly asks for sub-agents. A host that doesn't register them as agent types
+still gets the panel: one generic sub-agent per lens (Codex: one `spawn_agent` call per lens,
+`fork_turns="none"`), its message = that file's body followed by the brief. Their `tools` lists
+then bind by instruction only — say so in COVERAGE.
 Small diff (<50 lines, no external input surface): correctness + tests alone suffice — say you
-trimmed the panel. No subagent tool: run the 4 lenses yourself, in sequence, one pass per lens
-(don't mix — a single lens at a time is what keeps the eye sharp).
+trimmed the panel. No subagent tool at all: run the 4 lenses yourself, in sequence, one pass per
+lens (don't mix — a single lens at a time is what keeps the eye sharp).
 
 ## Step 2 — Dedup and corroboration (you, no agent)
 Merge findings at the same `file:line`. Corroborated by 2+ reviewers → severity rises 1 level.
 Discard style findings with no behavior change (not this panel's job).
 
 ## Step 3 — Adversarial tribunal
-Every SEVERE/MEDIUM finding goes to the `adversarial-verifier` (parallel, one per finding; many
-findings → group by file) with the order: REFUTE this — open the code, build the concrete failure
-scenario, hunt for the counterexample. Verdict: CONFIRMED (scenario demonstrated) | REFUTED (dies;
-vanishes from the report) | INCONCLUSIVE (downgraded to "suspicion"). MINOR ones skip the tribunal
-(too cheap to judge — report them as minor as they are).
+Every SEVERE/MEDIUM finding goes to the `adversarial-verifier` (dispatched as in Step 1;
+parallel, one per finding; many findings → group by file) with the order: REFUTE this — open the
+code, build the concrete failure scenario, hunt for the counterexample. Verdict: CONFIRMED
+(scenario demonstrated) | REFUTED (dies; vanishes from the report) | INCONCLUSIVE (downgraded to
+"suspicion"). MINOR ones skip the tribunal (too cheap to judge — report them as minor as they are).
+Codex keeps finished sub-agents open and caps how many may be open, so there the tribunal reuses
+the panel: `followup_task` each finding to the panel agent of ANOTHER lens, its message = the body
+of `../../agents/adversarial-verifier.md` + the finding. Whoever found a defect never judges it.
+**Demonstrated = executed.** CONFIRMED needs proof RUN during this review — a test, script, query
+or grep whose output shows the defect. A scenario only reasoned out is INCONCLUSIVE, however
+obvious it looks. No subagent tool at all: you are the tribunal — follow
+`../../agents/adversarial-verifier.md` yourself, one finding at a time, running each proof; the
+report then says `tribunal: inline`, never that a tribunal confirmed it.
 
 ## Step 4 — Report
 ```
 VERDICT: <approved | reservations | rejected> — 1 sentence
 CONFIRMED (by severity):
-1. [SEVERE] file:line — <defect> | Scenario: <input/state → consequence> | Suggested fix: <1 line>
+1. [SEVERE] file:line — <defect> | Scenario: <input/state → consequence> | Proof: <command run → observed output> | Suggested fix: <1 line>
 SUSPICIONS (inconclusive): <...>
 MINOR: <grouped, 1 line each>
 DISCARDED BY THE TRIBUNAL: <N findings refuted — not problems>
-COVERAGE: <lenses run + where we searched without finding anything>
+COVERAGE: <lenses run + where we searched without finding anything> | engine: <N sub-agents spawned> | tribunal: subagents | generic subagents | inline
 ```
+COVERAGE names what you actually ran: count the sub-agents you spawned; zero → `inline`, whatever
+this skill asked for. `Proof:` copies the observed output, numbers included — never a retelling.
 Without the `apply` token: the opinion is the deliverable — don't touch the code. Close with the
 routed menu:
 ```

@@ -2,6 +2,16 @@
 
 What changed in each release of the compounder plugin, written for the people who use it. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.0] — 2026-11-12
+### Added
+- The plugin runs in the Codex CLI, installed from this repository's marketplace: `codex plugin marketplace add lexcesar/compounder`, then `codex plugin add compounder@compounder`. The README lists what works differently there.
+- `/lfg`, `/slfg` and `/work-fork` carry an `agents/openai.yaml` that keeps them explicit-only in Codex, which ignores `disable-model-invocation`. Claude Code ignores the file.
+- `/guardrails` knows Codex's files: `.codex/config.toml` for the sandbox and approvals, `.codex/rules/*.rules` for command rules checked with `codex execpolicy check`, `AGENTS.md` for invariants. It tells the user what Codex cannot fence: reads outside the project.
+### Changed
+- A host that doesn't register the plugin's agents still delegates: `/review`, `/lfg`, `/slfg`, `/work-fork`, `/plan` and `/brainstorm` dispatch a generic subagent whose instructions are the agent's file, and say that its tool list then holds by instruction only.
+- `/review` confirms a finding only with proof run during the review, quoted in the report as `Proof:`. A scenario that was only reasoned out is reported as a suspicion. Without any subagent tool, the report says `tribunal: inline` instead of crediting a tribunal.
+- `/compound` files a project rule in `AGENTS.md` when the host reads that instead of `CLAUDE.md`.
+
 ## [2.7.5] — 2026-11-09
 ### Changed
 - The plugin ships no code: only Markdown, JSON and its icon. The plugin directory accepts hooks and scripts only from Verified organizations, and refused 2.7.4 for them.

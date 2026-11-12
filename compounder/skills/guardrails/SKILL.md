@@ -1,6 +1,6 @@
 ---
 name: guardrails
-description: Interviews the user and generates layered guardrails — settings.json permissions (mechanical), CLAUDE.md invariants (judgment), AUTONOMY.md zones (criterion), optional hook. Use when setting up a project or after an incident.
+description: Interviews the user and generates layered guardrails — settings.json permissions or Codex sandbox and rules (mechanical), CLAUDE.md/AGENTS.md invariants (judgment), AUTONOMY.md zones (criterion), optional hook. Use when setting up a project or after an incident.
 argument-hint: "[optional - specific area, e.g. \"database\"]"
 ---
 
@@ -16,7 +16,8 @@ next to this skill (`${CLAUDE_PLUGIN_ROOT}/skills/guardrails/reference.md`) — 
 Look at the project and deduce what you can on your own: stack, available scripts, existence of
 `.env*`, apparently sensitive directories (`migrations/`, `infra/`, `deploy/`), CI with deploy,
 existing `.claude/settings.json`, `CLAUDE.md`, `AUTONOMY.md`. Do not ask what the repository
-already answers.
+already answers. Note which host runs you: Claude Code, or Codex (`.codex/config.toml`,
+`.codex/rules/`, `AGENTS.md`). The layers are the same; the files differ — `reference.md` §Codex.
 
 ## Step 2 — Interview (one round, at most 7 questions, grouped)
 Use AskUserQuestion/direct questions, always offering a recommended default. Ask by RISK
@@ -32,8 +33,10 @@ Use AskUserQuestion/direct questions, always offering a recommended default. Ask
 ## Step 3 — Generate in layers
 For each answer, choose the HARDEST layer that can hold it:
 1. **`.claude/settings.json`** (`permissions.deny` / `ask` / `allow`) — mechanical, does not
-   depend on the model remembering. Everything that can be a tool pattern goes here.
-2. **`CLAUDE.md` → Invariants** — rules that require judgment ("never edit a merged migration").
+   depend on the model remembering. Everything that can be a tool pattern goes here. In Codex:
+   `.codex/config.toml` (sandbox and approvals) + `.codex/rules/*.rules` (command rules).
+2. **`CLAUDE.md` → Invariants** (`AGENTS.md` in Codex, unless it reads `CLAUDE.md` via
+   `project_doc_fallback_filenames`) — rules that require judgment ("never edit a merged migration").
    Testable sentence: starts with "never"/"always" + an observable condition.
 3. **`AUTONOMY.md`** — zone adjustments (e.g.: user allowed dev-deps → move to 🟢;
    asked for more confirmations → move items to 🔴). No AUTONOMY.md in the project → propose
@@ -46,7 +49,9 @@ Every new fence carries its why (a comment in CLAUDE.md/AUTONOMY.md, not in the 
 critical risk appears in ≥ 2 layers.
 
 ## Step 4 — Apply with transparency
-Show ALL proposed diffs at once (settings.json, CLAUDE.md, AUTONOMY.md). Apply after
-the ok. End with the 3-line summary: what became forbidden, what asks for confirmation, what was
+Show ALL proposed diffs at once (settings.json or the Codex files, CLAUDE.md/AGENTS.md,
+AUTONOMY.md). Apply after the ok. In Codex, check each rule with `codex execpolicy check` before
+showing it, and say what the host cannot fence (reference.md §Codex). End with the 3-line
+summary: what became forbidden, what asks for confirmation, what was
 freed up — and the sentence: "to revisit this in the future, run `/compounder:guardrails` again;
 to evolve from incidents, `/compounder:compound` feeds these same layers."

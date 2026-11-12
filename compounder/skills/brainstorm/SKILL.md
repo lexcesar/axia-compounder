@@ -17,8 +17,9 @@ brainstorm; I'll go straight to /plan" — and offer that. Brainstorming trivia 
 ceremony kills the habit of using the funnel when it matters.
 
 ## Step 1 — Grounding before questions (cheap, mandatory)
-1. Look at the repository in the idea's area (or dispatch 1 `researcher` if it's broad): what
-   already exists? has something similar been done/tried?
+1. Look at the repository in the idea's area (or dispatch 1 `researcher` if it's broad; host
+   without that agent type → a generic sub-agent, Codex `spawn_agent` with `fork_turns="none"`,
+   its message = `../../agents/researcher.md` + the brief): what already exists? has something similar been done/tried?
 2. Quick grep in `docs/solutions/` and `docs/plans/` for terms from the idea; read `CONCEPTS.md` if it exists.
 Asking what the repo can answer burns the user's patience — every question of yours must be
 something only THEY know.

@@ -34,9 +34,12 @@ Failed 2× → STOP and report what's missing; don't improvise an implementation
 ## Phase 2 — Work
 Invoke the `work` skill with the plan path (`mode:return` — no delivery tail).
 **GATE 2 (adversarial):** dispatch the `adversarial-verifier` agent with the return envelope
-("done" claims + cited evidence). It confirms by execution: does the suite run? do units
-marked done have the behavior? Any REFUTED → go back to `work` with the list of
-refutations (1 retry). If it persists → STOP, report the real state + handoff.
+("done" claims + cited evidence). Host without that agent type: this gate explicitly asks for a
+generic sub-agent (Codex: `spawn_agent`, `fork_turns="none"`) whose message is the body of
+`../../agents/adversarial-verifier.md`, then the envelope.
+It confirms by execution: does the suite run? do units marked done have the behavior? Any
+REFUTED → go back to `work` with the list of refutations (1 retry). If it persists → STOP,
+report the real state + handoff.
 
 ## Phase 3 — Simplification (mandatory on a code diff)
 Skip ONLY if the diff is exclusively docs/config (no executable code). Any code touched →

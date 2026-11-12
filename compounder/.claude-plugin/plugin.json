@@ -1,7 +1,7 @@
 {
   "name": "compounder",
   "displayName": "lexcesar/compounder",
-  "version": "2.7.5",
+  "version": "2.8.0",
   "description": "Compound engineering v2 — pipeline with verifiable contracts, optional swarm, and lean learning capture. Spiritual successor to compound-engineering, designed for Fable/Opus/Sonnet/Haiku.",
   "author": {
     "name": "Alexander Cesar + Claude Fable 5"
@@ -15,6 +15,7 @@
     "swarm",
     "code-review",
     "debugging",
-    "knowledge-management"
+    "knowledge-management",
+    "codex"
   ]
 }

@@ -23,7 +23,9 @@ execution. Output: a plan an implementer (you tomorrow, or a Haiku) executes wit
   directly with a 5-line plan in the chat.
 
 ## Step 1 — Reconnaissance (the step that separates a plan from fiction)
-1. OPEN the files that will be touched (small area) or dispatch 1 `researcher` (broad area).
+1. OPEN the files that will be touched (small area) or dispatch 1 `researcher` (broad area;
+   host without that agent type → a generic sub-agent, Codex `spawn_agent` with
+   `fork_turns="none"`, its message = `../../agents/researcher.md` + the brief).
    Researcher ran → persist its dossier verbatim at `docs/plans/research/<same-slug>-brief.md`
    and cite it in the plan: the executor reads the brief instead of re-exploring, and the
    dossier survives the session that produced it.

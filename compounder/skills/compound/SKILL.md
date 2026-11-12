@@ -59,7 +59,7 @@ derivable from the code/git AND (c) you can write "when X, do Y because Z". Fail
 | The lesson is... | Address | Form |
 |---|---|---|
 | Reusable technical solution (solved bug, library gotcha, pattern that worked) | `docs/solutions/<category>/<slug>.md` | Solution doc (below) |
-| Stable project rule ("never X here") | `CLAUDE.md` | 1 line: rule + the incident that birthed it (≤1 sentence, dated) when one exists — an anchored rule survives renegotiation; line-test: only goes in if it changes behavior |
+| Stable project rule ("never X here") | `CLAUDE.md` (`AGENTS.md` in Codex, unless it reads `CLAUDE.md` via fallback) | 1 line: rule + the incident that birthed it (≤1 sentence, dated) when one exists — an anchored rule survives renegotiation; line-test: only goes in if it changes behavior |
 | User preference/style | Memory (`memory/` + index) | Distilled rule + Why + How to apply |
 | Domain term with local meaning | `CONCEPTS.md` (create it if missing) | Term + definition in 1–3 sentences |
 | Decision expensive to reverse, or one that will raise "why did we do it this way?" in 6 months — with the alternatives it beat | `docs/decisions/YYYY-MM-DD-<slug>.md` | The project's `docs/templates/adr.md` if it exists; else `# <decision>`, `Status: accepted \| superseded by <link>`, then Problem / Decision / Rejected alternatives / Consequences |
