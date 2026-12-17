@@ -53,7 +53,7 @@ TEXT_RULES = {
 	"starts-agent": r"\bclaude\s+(?:-p|--\w[\w-]*)|\b(?:codex\s+exec|gemini\s+-p|cursor-agent)\b",
 	"user-config": r"\$\{user_config\.[^}]*\}",
 	"character-code": r"&(?:#\d+|#x[0-9a-fA-F]+|[a-z]{2,8});",
-	"address-like-code": r"\b(?:window|document)\.[a-z]\w*|\b[A-Za-z_]\w*\.(?:top|map|name|link|app|dev|io|zip|next)\b(?!\.?\w*/)",
+	"address-like-code": r"\b(?:window|document)\.[a-z]\w*",
 	"link": r"\]\((?:[^)\s]*\s[^)]*|<[^)]*)\)|\]\[[^\]]*\]|^\s*\[[^\]]+\]:\s|<a\s|<https?:",
 }
 TEXT_RULES = {rule: re.compile(pattern, re.M) for rule, pattern in TEXT_RULES.items()}

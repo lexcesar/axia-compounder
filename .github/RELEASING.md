@@ -48,7 +48,9 @@ refusal, and extend `check-directory-policy.py` and its tests so the same one fa
 | 2026-12-09 | 2.7.5 (`deec739`) | "Scan passed, but this version doesn't meet directory policy". The reason was not recorded; the submission's open finding was the name below | The rename in 3.0.0 | CLI; Validate showed a policy hold, "Name may be confused with an existing listing" |
 | 2026-12-17 | 3.0.0 (`b6ec1fa`), first submission | "Name is too close to another name", matched `ankitkr3/compounded`; "Name isn't the one you submitted" | A new submission under the new name. Before a version is live, the name stays as submitted | CLI and Validate |
 | 2026-12-17 | 3.0.0 (`b6ec1fa`), new submission | "Commands in the plugin's text" and "Files with commands or web addresses", both for "settings, credentials, hooks, or agents" in `CHANGELOG.md`, `README.md`, `agents/tests-reviewer.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` | 3.0.1 removed what the plugin doesn't need. What it needs is in the exceptions file and goes in an appeal | CLI and Validate |
+| 2026-12-17 | 3.0.1 (`583f554`) | The same two findings, now only for `README.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` and `skills/guardrails/reference.md`: the files in the exceptions list | Open: needs an appeal | CLI and Validate |
 
-The last one is a word match, and the portal lists only some of the files: those five are the first
-five, in alphabetical order, that named `CLAUDE.md` in 3.0.0. An appeal covers one version and a new
+The last two are a word match. The portal lists at most five files: the five of 3.0.0 are the first
+five, in alphabetical order, that named `CLAUDE.md`. `claude plugin validate` advises adding an
+install line to the plugin's README; the directory refuses that line. An appeal covers one version and a new
 commit replaces it, so release first and appeal after the refusal.
