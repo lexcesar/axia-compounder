@@ -9,19 +9,20 @@ on that merge commit. To try unreleased work locally, run `claude --plugin-dir .
 ## Everyday change
 
 1. Branch from `main` and open a PR into `main`. The **Check plugin** workflow runs the directory
-   checks that work offline (`claude plugin validate --profile directory --strict`), a check that
-   the plugin ships no hook, script or `#!` file, the changelog tests and a site stamp dry run.
+   checks that work offline (`claude plugin validate --profile directory --strict`), a check for
+   everything the directory has refused so far (`.github/scripts/check-directory-policy.py`), the
+   changelog tests and a site stamp dry run. Text the plugin needs and the directory refuses goes in
+   `.github/directory-exceptions.json` with its reason.
 2. If the PR touches `compounder/`, also run the directory's own Validate on the PR branch: in
    claude.ai/directory/manage, Submit new → Plugin bundle → Source, path `compounder`, Branch or tag
    = the PR branch → Validate, then Start over without saving. The portal runs checks the CLI does
-   not, such as the frontmatter keys it accepts from plugins that are not from a Verified
-   organization.
+   not, such as the name check. A clean Validate is not an approval: see **Refusals so far**.
 3. Merge. Nothing reaches the directory yet.
 
 ## Release
 
 1. One PR into `main` raises `version` in `compounder/.claude-plugin/plugin.json` and adds the
-   matching `## [X.Y.Z] — YYYY-MM-DD` entry at the top of `compounder/CHANGELOG.md`. The site
+   matching `## [X.Y.Z] — YYYY-MM-DD` entry at the top of `CHANGELOG.md`. The site
    deploy refuses a version without its changelog entry.
 2. Open a PR from `main` into `release` and merge it with a merge commit. The workflow fails the
    PR if the version did not change or its tag already exists.
@@ -32,3 +33,22 @@ on that merge commit. To try unreleased work locally, run `claude --plugin-dir .
 
 One version per release, never one per fix: iterate on the PR branch until the portal's Validate
 is clean, then release once.
+
+## Refusals so far
+
+The directory checks its policy only after submission. Neither `claude plugin validate` nor the
+portal's Validate runs that check, so both passed every version below. Add a row for each new
+refusal, and extend `check-directory-policy.py` and its tests so the same one fails here first.
+
+| Date | Version | What the portal said | What resolved it | What passed it before |
+|---|---|---|---|---|
+| 2026-11-09 | 2.7.4 (`21073db`) | "Hooks of type command accepted only from Verified organizations" (`LOCAL_CODE_HOOK_COMMAND`) | 2.7.5 removed the `btw` hook | CLI and Validate |
+| 2026-11-09 | 2.7.4 (`21073db`) | "Files outside the allowed types accepted only from Verified organizations" | 2.7.5 moved the script to `tools/` | CLI and Validate |
+| 2026-11-09 | 2.7.4 (`21073db`) | "Frontmatter keys outside the allowed list accepted only from Verified organizations" (`LOCAL_CODE_FRONTMATTER_KEY`) | 2.7.5 dropped `agent` from `work-fork` | CLI; Validate shows it only as a note |
+| 2026-12-09 | 2.7.5 (`deec739`) | "Scan passed, but this version doesn't meet directory policy". The reason was not recorded; the submission's open finding was the name below | The rename in 3.0.0 | CLI; Validate showed a policy hold, "Name may be confused with an existing listing" |
+| 2026-12-17 | 3.0.0 (`b6ec1fa`), first submission | "Name is too close to another name", matched `ankitkr3/compounded`; "Name isn't the one you submitted" | A new submission under the new name. Before a version is live, the name stays as submitted | CLI and Validate |
+| 2026-12-17 | 3.0.0 (`b6ec1fa`), new submission | "Commands in the plugin's text" and "Files with commands or web addresses", both for "settings, credentials, hooks, or agents" in `CHANGELOG.md`, `README.md`, `agents/tests-reviewer.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` | 3.0.1 removed what the plugin doesn't need. What it needs is in the exceptions file and goes in an appeal | CLI and Validate |
+
+The last one is a word match, and the portal lists only some of the files: those five are the first
+five, in alphabetical order, that named `CLAUDE.md` in 3.0.0. An appeal covers one version and a new
+commit replaces it, so release first and appeal after the refusal.

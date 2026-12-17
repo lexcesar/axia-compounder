@@ -17,13 +17,14 @@ ends at the structured envelope).
   recommend `/brainstorm` or `/plan` (the user decides).
 
 ## Step 1 — Preparation (never skip)
-1. **Baseline:** discover the project's commands (CLAUDE.md → package.json/Makefile; never
-   guess) and RUN the area's suite + typecheck. Record: "baseline: X/Y, pre-existing failures: ...".
+1. **Baseline:** discover the project's commands (the project's instructions → its
+   manifest or Makefile; never guess) and RUN the area's suite + typecheck. Record:
+   "baseline: X/Y, pre-existing failures: ...".
 2. **Branch:** on the default branch and commits authorized → create a branch with a meaningful
    name. Commits not authorized → work in the working tree and say so.
-   Read the repo's PR convention before the first commit (CLAUDE.md, onboarding docs): one PR
-   per unit where the repo says so — granularity is the repo's rule, not the executor's, and
-   nine units in one PR is a review nobody can give (client PR #73, 80 files).
+   Read the repo's PR convention before the first commit (the project's instructions,
+   onboarding docs): one PR per unit where the repo says so — granularity is the repo's rule,
+   not the executor's, and nine units in one PR is a review nobody can give (client PR #73, 80 files).
 3. **Tracking:** create one task (TaskCreate; without the tool, a checklist in the chat) per unit
    U1..Un.
 4. Read from the plan: "Deferred to execution" (your questions to resolve) and "Out of scope"

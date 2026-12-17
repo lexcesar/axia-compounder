@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render compounder/CHANGELOG.md into the site's changelog page.
+"""Render CHANGELOG.md into the site's changelog page.
 
 Usage:
   build-changelog.py CHANGELOG.md PAGE.html   replace the block between the page's markers

@@ -1,0 +1,32 @@
+[
+	{
+		"file": "README.md",
+		"rules": ["settings-file", "agent-file"],
+		"text": [".claude/settings.json", "CLAUDE.md", "MEMORY.md"],
+		"reason": "The section 'What it runs, writes, and sends' tells people exactly which files the skills write. The directory asks for that disclosure."
+	},
+	{
+		"file": "skills/compound/SKILL.md",
+		"rules": ["agent-file"],
+		"text": ["CLAUDE.md"],
+		"reason": "/compound files a stable project rule as one line in this file. The name is the address it writes to."
+	},
+	{
+		"file": "skills/guardrails/SKILL.md",
+		"rules": ["settings-file", "agent-file"],
+		"text": [".claude/settings.json", "settings.json", ".env", "CLAUDE.md"],
+		"reason": "/guardrails exists to propose permission rules and invariants in these files, after showing every diff and getting a yes. It looks for .env to protect it."
+	},
+	{
+		"file": "skills/guardrails/reference.md",
+		"rules": ["settings-file", "agent-file", "hook", "shell-command"],
+		"text": [".claude/settings.json", "settings.json", ".env", "CLAUDE.md", "PreToolUse", "\"hooks\":", "\"command\":", "python3 scripts/hooks/protect_migrations.py", "rm -rf", "git push"],
+		"reason": "The format /guardrails copies: deny, ask and allow patterns that stop these commands, and the optional hook recipe. The plugin runs none of it."
+	},
+	{
+		"file": "skills/review/SKILL.md",
+		"rules": ["address-like-code"],
+		"text": ["LENSES.map"],
+		"reason": "Array method in the script skeleton of the ultra mode. The portal says web addresses don't stop a new plugin."
+	}
+]

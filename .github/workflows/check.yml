@@ -1,8 +1,8 @@
 name: Check plugin
 
 # Every PR into main or release runs what the plugin directory's Validate can be checked
-# against locally, a check that the plugin ships no code, and the changelog build the site
-# deploy needs. A PR into release must also raise the plugin version: one directory release, one version.
+# against locally, a check for everything the directory has refused after submission, and the
+# changelog build the site deploy needs. A PR into release must also raise the plugin version: one directory release, one version.
 
 on:
   pull_request:
@@ -24,8 +24,10 @@ jobs:
           node-version: 22
       - name: Plugin directory checks, strict
         run: npx --yes @anthropic-ai/claude-code@2.1.312 plugin validate ./compounder --profile directory --strict
-      - name: Plugin ships no code (directory policy for community plugins)
-        run: sh .github/scripts/check-no-code.sh
+      - name: Directory policy tests (the versions the directory refused must fail)
+        run: python3 -I .github/scripts/test_check_directory_policy.py
+      - name: Directory policy for community plugins
+        run: python3 -I .github/scripts/check-directory-policy.py
       - name: Install cmark-gfm (renders the changelog page)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq cmark-gfm
       - name: Changelog parser tests

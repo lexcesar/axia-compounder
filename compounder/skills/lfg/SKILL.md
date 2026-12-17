@@ -13,9 +13,9 @@ Execute the phases IN ORDER. No gate is self-attested: gate = an executed comman
 agent — never "I trust it's ok". Between phases, narrate in 1 line what closed and what opens.
 
 **Closure rule (read before starting):** delivery is LOCAL. Local commit only if the user
-authorized commits (AUTONOMY.md/CLAUDE.md or a request). Push/PR ONLY if `$ARGUMENTS` contains
-`send:pr` or the user explicitly ordered it in this session. Without authorization: leave the
-diff in the working tree and report. Never bypass this.
+authorized commits (AUTONOMY.md, the project's instructions, or a request). Push/PR ONLY if
+`$ARGUMENTS` contains `send:pr` or the user explicitly ordered it in this session. Without
+authorization: leave the diff in the working tree and report. Never bypass this.
 
 ## Phase 0 — Contract (2 min, don't skip)
 - Does `docs/goals/ACTIVE.md` exist? Use it as the contract.
@@ -54,8 +54,8 @@ findings in `docs/plans/<plan>-residuals.md`, report, and STOP (the decision is 
 ## Phase 5 — Closure
 1. Check the contract: each acceptance criterion verified NOW (command/observation), not from memory.
 2. Apply the Closure rule (top). With `send:pr` authorized: named branch, commit(s)
-   with a clear message, push, PR citing contract + evidence; then `gh pr checks --watch`,
-   up to 3 CI fix cycles (fix the cause, never weaken a test); CI red after
+   with a clear message, push, PR citing contract + evidence; then watch the PR's CI checks
+   until they finish, up to 3 CI fix cycles (fix the cause, never weaken a test); CI red after
    3 → record it in the PR and stop.
 3. Archive the contract (`docs/goals/archive/`), with a `## Result` section holding the evidence.
 
