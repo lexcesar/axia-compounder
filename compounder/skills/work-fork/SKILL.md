@@ -12,7 +12,7 @@ isolated subagent on a smaller model. The plan carries its own per-unit verifica
 executor's job is to execute and prove, not to decide scope.
 
 **What you (the session that loaded this skill) do:** dispatch ONE subagent of type
-`compounder:fork-executor` (it is fenced by its own `tools` list and runs on Sonnet). Do not
+`axia-compounder:fork-executor` (it is fenced by its own `tools` list and runs on Sonnet). Do not
 execute the plan yourself, and do not use any other agent type. Pass it, as its whole prompt,
 the brief below with `<PLAN>` replaced by `$ARGUMENTS` and `<WORK_SKILL>` replaced by
 `${CLAUDE_SKILL_DIR}/../work/SKILL.md`. When it returns, relay its envelope verbatim, then stop.

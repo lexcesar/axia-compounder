@@ -1,6 +1,6 @@
 # The Council — bundled avatars
 
-Fifteen counselors, designed in pairs that disagree. `/compounder:council` reads them from here
+Fifteen counselors, designed in pairs that disagree. `/axia-compounder:council` reads them from here
 unless the project has its own `avatars/` folder at the repository root — the project copy always
 wins, so copy this folder there to personalize it (the "Owner's notes" sections are where real
 stories go: what happened, what was decided, what was learned; one at a time).

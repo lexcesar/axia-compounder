@@ -1,6 +1,12 @@
 # Changelog
 
-What changed in each release of the compounder plugin, written for the people who use it. Versions follow [Semantic Versioning](https://semver.org/).
+What changed in each release of the axia-compounder plugin, written for the people who use it. Versions follow [Semantic Versioning](https://semver.org/).
+
+## [3.0.0] — 2026-12-16
+### Changed
+- The plugin is renamed from compounder to axia-compounder, because another plugin took the name first in the plugin directory. Every command and agent now carries the new prefix: `/compounder:work` → `/axia-compounder:work`, `compounder:adversarial-verifier` → `axia-compounder:adversarial-verifier`. Skill names and behavior are unchanged.
+- The repository moved to `lexcesar/axia-compounder`; GitHub redirects the old address. The marketplace is now `axia-compounder` too.
+- Existing installs must re-add it: `/plugin marketplace add lexcesar/axia-compounder`, then `/plugin install axia-compounder`, and remove the old `compounder` entry.
 
 ## [2.7.5] — 2026-11-09
 ### Changed

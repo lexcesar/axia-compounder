@@ -48,5 +48,5 @@ critical risk appears in ≥ 2 layers.
 ## Step 4 — Apply with transparency
 Show ALL proposed diffs at once (settings.json, CLAUDE.md, AUTONOMY.md). Apply after
 the ok. End with the 3-line summary: what became forbidden, what asks for confirmation, what was
-freed up — and the sentence: "to revisit this in the future, run `/compounder:guardrails` again;
-to evolve from incidents, `/compounder:compound` feeds these same layers."
+freed up — and the sentence: "to revisit this in the future, run `/axia-compounder:guardrails` again;
+to evolve from incidents, `/axia-compounder:compound` feeds these same layers."

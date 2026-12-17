@@ -1,13 +1,13 @@
 {
-  "name": "compounder",
-  "displayName": "lexcesar/compounder",
-  "version": "2.7.5",
+  "name": "axia-compounder",
+  "displayName": "lexcesar/axia-compounder",
+  "version": "3.0.0",
   "description": "Compound engineering v2 — pipeline with verifiable contracts, optional swarm, and lean learning capture. Spiritual successor to compound-engineering, designed for Fable/Opus/Sonnet/Haiku.",
   "author": {
     "name": "Alexander Cesar + Claude Fable 5"
   },
   "homepage": "https://compounder.alexcesar.com",
-  "repository": "https://github.com/lexcesar/compounder",
+  "repository": "https://github.com/lexcesar/axia-compounder",
   "license": "MIT",
   "keywords": [
     "compound-engineering",
