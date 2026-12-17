@@ -1,6 +1,6 @@
 ---
 name: goal
-description: Turns a request into a verifiable goal contract (docs/goals/ACTIVE.md) — the WHAT with checkable acceptance criteria, then hands off to /compounder:plan or /compounder:work. Also `status` and `done`.
+description: Turns a request into a verifiable goal contract (docs/goals/ACTIVE.md) — the WHAT with checkable acceptance criteria, then hands off to /axia-compounder:plan or /axia-compounder:work. Also `status` and `done`.
 argument-hint: "[goal in natural language | status | done]"
 ---
 
@@ -23,7 +23,7 @@ exist, say there is no active goal and ask for one.
    "not met") or keep working?
 3. All met → move the file to `docs/goals/archive/YYYY-MM-DD-<slug>.md` (create the folder
    if needed), append a final `## Outcome` section with the evidence, and suggest running
-   `/compounder:compound` (or the kit's `/retro`, if the project has it).
+   `/axia-compounder:compound` (or the kit's `/retro`, if the project has it).
 
 ## General case: the input is a new goal
 1. If a non-archived `docs/goals/ACTIVE.md` already exists, warn and ask: replace it or archive first.
@@ -61,8 +61,8 @@ Created: <YYYY-MM-DD> | Original request: "<user's verbatim words>"
 ```
 
 5. Show the user the contract in summary (goal + criteria). Then HAND OFF, never freestyle:
-   a plan exists (`docs/plans/`) → `/compounder:work <plan>`; no plan and ≥2 files or risk →
-   `/compounder:plan` first; only a single-file task starts here. The contract is the WHAT; the
+   a plan exists (`docs/plans/`) → `/axia-compounder:work <plan>`; no plan and ≥2 files or risk →
+   `/axia-compounder:plan` first; only a single-file task starts here. The contract is the WHAT; the
    work skill carries the baseline, the gates and the red zones (client 2026-08-21: goal +
    plan written, then eight units executed outside /work — no PR-granularity rule, no per-write
    ask, no review before the PR).

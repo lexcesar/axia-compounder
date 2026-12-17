@@ -28,9 +28,9 @@ This file is the policy; it is alive — `/retro` corrects it with evidence from
 | Task type | Route | Model | Mandatory QC |
 |---|---|---|---|
 | Locate code (where is X, who calls Y, map an area) | `explorer` agent | haiku | orchestrator spot-checks a sample of the `file:line` results |
-| Grounding research (pre-plan/brainstorm) | `compounder:researcher` agent | haiku | citations spot-checked by sample |
-| Execute a ready-made plan (units with their own verification) | `/compounder:work-fork` skill | sonnet | `compounder:adversarial-verifier` over the envelope |
-| Diff/branch review | `/compounder:review` (panel + tribunal) | session + sonnet panel | tribunal already built in |
+| Grounding research (pre-plan/brainstorm) | `axia-compounder:researcher` agent | haiku | citations spot-checked by sample |
+| Execute a ready-made plan (units with their own verification) | `/axia-compounder:work-fork` skill | sonnet | `axia-compounder:adversarial-verifier` over the envelope |
+| Diff/branch review | `/axia-compounder:review` (panel + tribunal) | session + sonnet panel | tribunal already built in |
 | Check claims ("done", "passes", "no uses of Y") | `verifier` agent | sonnet | executed evidence is the QC itself |
 | Mysterious bug, architecture, nebulous scope | **INLINE — never dispatch** | session | normal cycle |
 
@@ -77,8 +77,8 @@ explorer if the caveman plugin is installed.]
 - 2026-09-17: cost instruments added — `compounder/scripts/dispatch-cost.py`
   (per-dispatch tokens/USD from the transcripts' `usage`, turn-1 shape, cache-miss flags) and
   `count-tokens.sh` (removed in 2.7.1: it read the API key from the machine). First measurement, same toy plan, same session, parent at ~195k:
-  `/compounder:work-fork` = 7 API turns, 18k cache write, 134k read, ~$0.09; the same plan as a
-  fresh `Agent(compounder:fork-executor)` brief = 8 turns, 26k write, 162k read, ~$0.14.
+  `/axia-compounder:work-fork` = 7 API turns, 18k cache write, 134k read, ~$0.09; the same plan as a
+  fresh `Agent(axia-compounder:fork-executor)` brief = 8 turns, 26k write, 162k read, ~$0.14.
   Finding: `context: fork` + `agent:` + `model: sonnet` does NOT inherit the parent conversation
   (transcript opens with the skill body, no `isFork` in meta) — the route is already brief-only;
   a real fork (model inherited) re-reads 138k–216k of parent cache every turn. Rule 4's forensic
