@@ -35,11 +35,11 @@ execution. Output: a plan an implementer (you tomorrow, or a Haiku) executes wit
    read ITS official docs and check platform support (caniuse, version matrix) BEFORE proposing.
    An empirical test in one environment only proves that environment; the docs are what tell you
    where the option breaks.
-6. **Work in flight:** open branches/PRs touching the same files (`git fetch` + `gh pr list`).
-   Conflict in sight → declare the sequencing in the plan ("start after X merges" or "I accept
-   resolving the conflict") and note that line anchors may shift by execution time.
-7. **Constraints inherited from documents** (STEERING directives, older plans, decisions, CLAUDE.md)
-   → into the plan VERBATIM with `path:line`, never paraphrased — and re-read against the current
+6. **Work in flight:** open branches/PRs touching the same files (fetch the remote first,
+   then list both). Conflict in sight → declare the sequencing in the plan ("start after X
+   merges" or "I accept resolving the conflict") and note that line anchors may shift by execution time.
+7. **Constraints inherited from documents** (STEERING directives, older plans, decisions,
+   the project's instructions) → into the plan VERBATIM with `path:line`, never paraphrased — and re-read against the current
    default branch the day the plan is written, because a doc states the world as of ITS date. A
    paraphrase is where a note becomes a rule: "set git tag `v1-design` before V1's removal" came
    out as "v1 must not change — frozen for case-study screenshots", grew an acceptance criterion,
@@ -71,8 +71,9 @@ Order by RISK: the most dangerous assumption becomes U1 (a cheap spike that can 
 Irreversible step (migration, public contract): as late as possible, with a checkpoint before it.
 Two unit shapes carry an obligatory extra:
 - Unit changes a CONTRACT the repo derives artifacts from (schema → spec/types/docs) → the unit
-  regenerates the derived copy AND keeps/adds a CI no-diff gate (`regenerate && git diff
-  --exit-code <path>`). Derived documentation cannot lie; hand-written documentation drifts.
+  regenerates the derived copy AND keeps/adds a CI no-diff gate (regenerate, then fail if
+  `git diff` shows any change in `<path>`). Derived documentation cannot lie; hand-written
+  documentation drifts.
 - Unit turns configuration into DATA (a registry, a desk/menu model, a type→component map) → it
   includes a pinning test tying data ⟷ registry, because an omission there raises no error —
   the entry is just invisible.
@@ -113,7 +114,7 @@ Execution will span sessions, another agent, or a supervised external executor �
 ```markdown
 # STEERING — <plan>
 Async supervisor↔executor channel. Executor: re-read before EVERY unit and EVERY commit.
-Concurrency: `git pull --rebase` before editing this file; each side touches only its own
+Concurrency: pull with rebase before editing this file; each side touches only its own
 sections — a stale-copy commit deletes the other side's newest lines.
 ## Active directives    <!-- supervisor writes, newest on top, binding -->
 ## Questions for supervisor    <!-- executor appends the blocker, takes the next independent unit — never waits -->

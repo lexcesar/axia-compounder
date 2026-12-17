@@ -1,7 +1,7 @@
 {
   "name": "axia-compounder",
   "displayName": "lexcesar/axia-compounder",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Compound engineering v2 — pipeline with verifiable contracts, optional swarm, and lean learning capture. Spiritual successor to compound-engineering, designed for Fable/Opus/Sonnet/Haiku.",
   "author": {
     "name": "Alexander Cesar + Claude Fable 5"

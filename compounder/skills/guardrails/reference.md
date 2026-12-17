@@ -12,7 +12,7 @@ tool, not by the model:
 {
   "permissions": {
     "deny":  ["Read(./.env)", "Read(./secrets/**)", "Bash(git push --force:*)"],
-    "ask":   ["Bash(git push:*)", "Bash(rm -rf:*)", "Bash(npx prisma migrate:*)"],
+    "ask":   ["Bash(git push:*)", "Bash(rm -rf:*)", "Bash(make migrate:*)"],
     "allow": ["Bash(git status:*)", "Bash(git diff:*)"]
   }
 }

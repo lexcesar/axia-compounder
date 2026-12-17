@@ -21,7 +21,7 @@
 }
 .cl-hero__lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--muted-1); max-width: 62ch; }
 
-/* ---------- entries (rendered from compounder/CHANGELOG.md) ---------- */
+/* ---------- entries (rendered from CHANGELOG.md) ---------- */
 
 .cl-list-wrap { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 112px); }
 .cl-intro { color: var(--muted-1); padding-bottom: 28px; }
