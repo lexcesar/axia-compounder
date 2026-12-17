@@ -2,6 +2,12 @@
 
 What changed in each release of the axia-compounder plugin, written for the people who use it. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] — 2026-12-17
+### Changed
+- Text the plugin doesn't need to work is gone, because the plugin directory refuses it: install steps, package manager names and sample commands. Skills that only read your project's instructions say so without naming the file. `/compound` and `/guardrails` still name the files they write, and every skill does what it did in 3.0.0.
+- The README also says that `/guardrails` can propose a hook of your own, if you ask for that layer.
+- This changelog moved out of the plugin folder to the root of the repository; the page on the site is the same.
+
 ## [3.0.0] — 2026-12-16
 ### Changed
 - The plugin is renamed from compounder to axia-compounder, because another plugin took the name first in the plugin directory. Every command and agent now carries the new prefix: `/compounder:work` → `/axia-compounder:work`, `compounder:adversarial-verifier` → `axia-compounder:adversarial-verifier`. Skill names and behavior are unchanged.

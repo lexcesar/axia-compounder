@@ -21,7 +21,7 @@ Quality rules — what separates a useful handoff from a useless one:
 2. **Done only with evidence.** Each completed item cites its proof (command run, file, output).
    An item without proof goes under "in progress", not "done".
 3. **The next step is executable in 1 minute.** "Continue the refactor" is useless.
-   "Run `pnpm test src/billing` and fix the clock mock in `tests/helpers.ts:34`" is useful.
+   "Run `make test-billing` and fix the clock mock in `tests/helpers.ts:34`" is useful.
 4. **Traps are worth gold.** Everything that cost time to discover and is written down nowhere:
    a command that needs an env var, initialization order, a flaky test, a misleading API.
 5. **Pending decisions with full context:** situation, options, consequences, your recommendation

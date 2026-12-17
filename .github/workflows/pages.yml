@@ -8,7 +8,7 @@ on:
       - "compounder/.claude-plugin/plugin.json"
       - "compounder/skills/**"
       - "compounder/agents/**"
-      - "compounder/CHANGELOG.md"
+      - "CHANGELOG.md"
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

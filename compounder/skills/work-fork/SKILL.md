@@ -15,7 +15,7 @@ executor's job is to execute and prove, not to decide scope.
 `axia-compounder:fork-executor` (it is fenced by its own `tools` list and runs on Sonnet). Do not
 execute the plan yourself, and do not use any other agent type. Pass it, as its whole prompt,
 the brief below with `<PLAN>` replaced by `$ARGUMENTS` and `<WORK_SKILL>` replaced by
-`${CLAUDE_SKILL_DIR}/../work/SKILL.md`. When it returns, relay its envelope verbatim, then stop.
+`${CLAUDE_PLUGIN_ROOT}/skills/work/SKILL.md`. When it returns, relay its envelope verbatim, then stop.
 
 **Brief for the fork-executor:**
 

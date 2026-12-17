@@ -5,15 +5,8 @@ redesigned from scratch by Claude Fable 5 for modern Claude Code and to run well
 Sonnet, and Haiku**. Same philosophy — *each unit of work should make the next one easier* — with different
 engineering underneath.
 
-## Installation
-
-```
-/plugin install axia-compounder --marketplace lexcesar/axia-compounder
-```
-
-(Two steps on older Claude Code: `/plugin marketplace add lexcesar/axia-compounder`, then `/plugin install axia-compounder`. The marketplace installs the latest release. To try a local clone, start Claude Code with `claude --plugin-dir path/to/clone/compounder`.)
-
-What changed in each release: [CHANGELOG.md](CHANGELOG.md) (also at [compounder.alexcesar.com/changelog](https://compounder.alexcesar.com/changelog/)).
+Source, setup and the companion starter kit: [github.com/lexcesar/axia-compounder](https://github.com/lexcesar/axia-compounder).
+What changed in each release: [compounder.alexcesar.com/changelog](https://compounder.alexcesar.com/changelog/).
 
 ## What changed from the original — and why
 
@@ -24,7 +17,7 @@ What changed in each release: [CHANGELOG.md](CHANGELOG.md) (also at [compounder.
 | Orchestration described in text, 0 standalone agents (multi-platform portability) | 7 real agents (`agents/`) + native use of Claude Code parallelism | A single target (Claude Code) allows using the platform for real instead of the lowest common denominator |
 | `/slfg` removed | **`/slfg` resurrected** — a swarm with research fan-out, a reviewer panel, and adversarial verification in parallel; degrades gracefully when only the subagent tool is available | It was the feature that was worth the price; today's platform can take it |
 | Push/PR by default on autopilot | **Local by default** — local commit only if authorized; push/PR only with `send:pr` or an explicit order | An autopilot that publishes on its own violates the reversible/irreversible rule (AUTONOMY.md) |
-| 727-line `ce-compound`, multi-agent to write one doc | `/compound` distills and ROUTES: technical solution → `docs/solutions/`; decision + the alternatives it beat → `docs/decisions/`; project rule → CLAUDE.md; preference → memory; vocabulary → CONCEPTS.md; ephemeral → trash | The value is in the distillation and the right address, not in the ceremony; expensive capture = skipped capture |
+| 727-line `ce-compound`, multi-agent to write one doc | `/compound` distills and ROUTES: technical solution → `docs/solutions/`; decision + the alternatives it beat → `docs/decisions/`; project rule → the project's instructions; preference → memory; vocabulary → CONCEPTS.md; ephemeral → trash | The value is in the distillation and the right address, not in the ceremony; expensive capture = skipped capture |
 | No aside mechanism | **`/btw`**: speak mid-work without derailing anything | Talking during execution is how humans work; formalizing the aside unlocks real parallelism |
 | Its own YAML config, headless modes by flag | Convention over configuration: `docs/plans/`, `docs/solutions/`, `BTW.md`, `CONCEPTS.md`; headless = the caller's decision | Less surface to break and fewer tokens to load |
 
@@ -49,7 +42,7 @@ is done in the phase that needs it and flows into the next.
 | `/btw <message>` | Mid-work aside: recorded, classified, without derailing |
 | `/goal <goal> \| status \| done` | The WHAT as a contract: `docs/goals/ACTIVE.md` with checkable acceptance criteria, then hands off to `/plan` or `/work` |
 | `/handoff [context]` | Handoff document for the next session: state with evidence, next step executable in 1 minute, traps |
-| `/guardrails [area]` | 7-question interview → layered limits: `settings.json` permissions, CLAUDE.md invariants, AUTONOMY.md zones, optional hook |
+| `/guardrails [area]` | 7-question interview → layered limits: tool permissions, invariants in the project's instructions, AUTONOMY.md zones, optional hook |
 | `/council <dilemma>` | Council of 15 avatars for life/project/venture decisions: 4 voices with one guaranteed contrarian, tension mapped; project `avatars/` overrides the bundled set |
 
 Typical flow: `/goal` → `/brainstorm` → `/plan` → `/work` → `/simplify` → `/review` → `/compound`;
@@ -58,13 +51,13 @@ In a hurry and confident: `/lfg feature description`. In a hurry, confident, and
 
 ## Integration with the starter kit
 
-This plugin was designed to coexist with the kit (`CLAUDE.md`, `AUTONOMY.md`, `/retro`,
+This plugin was designed to coexist with the kit (its project instructions, `AUTONOMY.md`, `/retro`,
 `docs/mentor/`, `avatars/`): when those files exist, the skills respect and cite them (e.g. `/lfg`
 obeys the AUTONOMY.md zones; `/compound` uses `/retro`'s routing table; `/council` prefers the
 project's `avatars/`; `/handoff` prefers `docs/templates/handoff.md`). Without the kit, the plugin
 works on its own with safe built-in defaults.
 
-Recommended line in the project's CLAUDE.md:
+Recommended line in the project's instructions:
 
 > Messages that arrive while I work: handle via the /btw protocol — acknowledge in 1 line,
 > classify (parallelize now / do next / record in BTW.md), and only abandon the current task
@@ -73,14 +66,13 @@ Recommended line in the project's CLAUDE.md:
 ## What it runs, writes, and sends
 
 - **Code:** none. The plugin is Markdown and JSON only: no hook, no script, no program. Nothing in it contacts a server or reads a credential.
-- **Files the skills write, all inside your project:** Markdown under `docs/plans/`, `docs/solutions/`, `docs/decisions/`, `docs/goals/` and `docs/handoffs/`; `BTW.md`, `CONCEPTS.md` and the project's `memory/` with its `MEMORY.md` index; rule lines in `CLAUDE.md` from `/compound`; and one HTML page, `docs/onboarding/explainer.html`, from `/compound explainer`.
-- **Permissions:** `/guardrails` proposes changes to the project's `.claude/settings.json` permissions, `CLAUDE.md` and `AUTONOMY.md`. It shows every diff first and applies nothing until you approve it. No other skill touches permission settings.
+- **Files the skills write, all inside your project:** Markdown under `docs/plans/`, `docs/solutions/`, `docs/decisions/`, `docs/goals/` and `docs/handoffs/`; `BTW.md`, `CONCEPTS.md` and the project's `memory/` with its `MEMORY.md` index; rule lines in the project's `CLAUDE.md` from `/compound`; and one HTML page, `docs/onboarding/explainer.html`, from `/compound explainer`.
+- **Permissions:** `/guardrails` proposes changes to the project's `.claude/settings.json` permissions, `CLAUDE.md` and `AUTONOMY.md`, and a hook of your own if you ask for that layer. It shows every diff first and applies nothing until you approve it. No other skill touches permission settings.
 
 ## Anatomy
 
 ```
 compounder/
-├── .claude-plugin/plugin.json
 ├── skills/            # 15 lean skills (~100 lines each); council/ bundles the 15 avatars
 └── agents/            # researcher, 4 reviewers, adversarial-verifier, fork-executor
 ```

@@ -29,5 +29,8 @@
         "ref": "release"
       }
     }
-  ]
+  ],
+  "renames": {
+    "compounder": "axia-compounder"
+  }
 }
