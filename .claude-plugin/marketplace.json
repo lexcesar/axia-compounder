@@ -1,16 +1,16 @@
 {
-  "name": "compounder",
+  "name": "axia-compounder",
   "owner": {
     "name": "Alexander Cesar"
   },
   "metadata": {
-    "description": "Marketplace for the compounder plugin. Installs the latest release from the release branch.",
+    "description": "Marketplace for the axia-compounder plugin. Installs the latest release from the release branch.",
     "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "compounder",
-      "displayName": "lexcesar/compounder",
+      "name": "axia-compounder",
+      "displayName": "lexcesar/axia-compounder",
       "description": "Compound engineering v2: brainstorm→plan→work→review→compound pipeline with optional swarm (/slfg), asides (/btw) and adversarial verification",
       "author": {
         "name": "Alexander Cesar + Claude Fable 5"
@@ -24,7 +24,7 @@
       ],
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/lexcesar/compounder.git",
+        "url": "https://github.com/lexcesar/axia-compounder.git",
         "path": "compounder",
         "ref": "release"
       }

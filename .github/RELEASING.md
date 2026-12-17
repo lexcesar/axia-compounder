@@ -1,4 +1,4 @@
-# Releasing compounder
+# Releasing axia-compounder
 
 Two branches matter. `main` is where work lands and where the site deploys from. `release` is what
 users get: the Claude plugin directory follows it, and this repository's own marketplace fetches the
@@ -26,7 +26,7 @@ on that merge commit. To try unreleased work locally, run `claude --plugin-dir .
 2. Open a PR from `main` into `release` and merge it with a merge commit. The workflow fails the
    PR if the version did not change or its tag already exists.
 3. Tag the merge commit and push the tag:
-   `git fetch origin && git tag -a vX.Y.Z origin/release -m "compounder X.Y.Z" && git push origin vX.Y.Z`
+   `git fetch origin && git tag -a vX.Y.Z origin/release -m "axia-compounder X.Y.Z" && git push origin vX.Y.Z`
 4. The directory picks up the new commit on `release` (push webhook, or **Check for new commits**
    on the plugin's page) and publishes it according to the plugin's publish setting.
 

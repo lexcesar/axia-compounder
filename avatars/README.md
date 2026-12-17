@@ -12,8 +12,8 @@ owner's voice lives, in the stories and lessons they recorded. And you can (and 
 them: a family knowledge base grows with every generation.
 
 ## How to use
-- **With Claude Code:** `/compounder:council <your decision>` convenes 4 avatars (always with one
-  dissenting voice) and maps the tension. `/compounder:council king how do I lead this transition?`
+- **With Claude Code:** `/axia-compounder:council <your decision>` convenes 4 avatars (always with one
+  dissenting voice) and maps the tension. `/axia-compounder:council king how do I lead this transition?`
   hears just one. The plugin ships a generic copy of these files; this folder overrides it.
 - **With no tool at all:** open the file, read "The questions I ask you," and answer them in
   writing. The avatar works on paper just as well as in chat.

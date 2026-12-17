@@ -1,4 +1,4 @@
-# compounder — compound engineering, version 2
+# axia-compounder — compound engineering, version 2
 
 Spiritual successor to Every's [compound-engineering-plugin](https://github.com/everyinc/compound-engineering-plugin),
 redesigned from scratch by Claude Fable 5 for modern Claude Code and to run well on **Fable, Opus,
@@ -8,16 +8,16 @@ engineering underneath.
 ## Installation
 
 ```
-/plugin install compounder --marketplace lexcesar/compounder
+/plugin install axia-compounder --marketplace lexcesar/axia-compounder
 ```
 
-(Two steps on older Claude Code: `/plugin marketplace add lexcesar/compounder`, then `/plugin install compounder`. The marketplace installs the latest release. To try a local clone, start Claude Code with `claude --plugin-dir path/to/clone/compounder`.)
+(Two steps on older Claude Code: `/plugin marketplace add lexcesar/axia-compounder`, then `/plugin install axia-compounder`. The marketplace installs the latest release. To try a local clone, start Claude Code with `claude --plugin-dir path/to/clone/compounder`.)
 
 What changed in each release: [CHANGELOG.md](CHANGELOG.md) (also at [compounder.alexcesar.com/changelog](https://compounder.alexcesar.com/changelog/)).
 
 ## What changed from the original — and why
 
-| Original (CE) | compounder | Why |
+| Original (CE) | axia-compounder | Why |
 |---|---|---|
 | 400–800-line skills with dozens of modes, flags, and menus | ~100-line skills, one happy path, decisions in the model | A small model drowns in a flag tree; lean, concrete instruction is what Haiku/Sonnet execute well |
 | `/lfg` gates in prose ("check the structured return") | Gates executed by an `adversarial-verifier` agent that tries to REFUTE the evidence | Self-attestation is the #1 failure mode of an autonomous pipeline; a real gate is adversarial |

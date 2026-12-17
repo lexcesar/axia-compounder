@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>compounder — compound engineering for Claude Code, with adversarial gates</title>
+<title>axia-compounder — compound engineering for Claude Code, with adversarial gates</title>
 <meta name="description" content="A Claude Code plugin: the brainstorm → plan → work → simplify → review → compound pipeline where every “done” is cross-examined by a verifier agent that runs the code instead of reading it. Local by default. MIT.">
 <link rel="canonical" href="https://compounder.alexcesar.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="compounder">
-<meta property="og:title" content="compounder — don’t take the model’s word for it">
+<meta property="og:site_name" content="axia-compounder">
+<meta property="og:title" content="axia-compounder — don’t take the model’s word for it">
 <meta property="og:description" content="Compound engineering for Claude Code with adversarial gates. Lean skills, fenced agents, local delivery by default.">
 <meta property="og:image" content="https://compounder.alexcesar.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 	<div class="nav__inner">
 		<a class="nav__brand" href="#top">
 			<svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="3" height="18"/><rect x="18" y="3" width="3" height="18"/><path d="M8 12h8M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-			compounder<span class="nav__version" data-stamp="version">v2.6.0</span>
+			axia-compounder<span class="nav__version" data-stamp="version">v2.6.0</span>
 		</a>
 		<nav class="nav__links" aria-label="Sections">
 			<a href="#gates">Gates</a>
@@ -39,7 +39,7 @@
 			<a href="#provenance">Provenance</a>
 		</nav>
 		<div class="nav__actions">
-			<a class="nav__github" href="https://github.com/lexcesar/compounder">GitHub ↗</a>
+			<a class="nav__github" href="https://github.com/lexcesar/axia-compounder">GitHub ↗</a>
 			<a class="btn btn--small" data-mag href="#install">Install</a>
 		</div>
 	</div>
@@ -51,10 +51,10 @@
 	<div class="hero__inner">
 		<p class="eyebrow eyebrow--gold">A plugin for Claude Code · runs on Fable, Opus, Sonnet and Haiku · MIT</p>
 		<h1 class="hero__title">Don’t take the model’s word for it.</h1>
-		<p class="hero__lede">compounder is compound engineering for Claude Code with adversarial gates. Every “done” goes to a verifier agent whose only job is to refute it — by running the code, not reading it. What survives, ships. Locally. The push stays yours.</p>
+		<p class="hero__lede">axia-compounder is compound engineering for Claude Code with adversarial gates. Every “done” goes to a verifier agent whose only job is to refute it — by running the code, not reading it. What survives, ships. Locally. The push stays yours.</p>
 		<div class="hero__actions">
 			<a class="btn btn--gold" data-mag href="#install">Install in Claude Code</a>
-			<a class="btn btn--outline" data-mag href="https://github.com/lexcesar/compounder/tree/main/compounder/skills">Read the skills ↗</a>
+			<a class="btn btn--outline" data-mag href="https://github.com/lexcesar/axia-compounder/tree/main/compounder/skills">Read the skills ↗</a>
 		</div>
 	</div>
 
@@ -168,11 +168,11 @@
 			</div>
 			<button class="plate__replay" type="button" id="replay" hidden>Replay</button>
 		</figure>
-		<p class="plate__note" data-reveal>Illustrative run. The verdict format is the agent’s real return contract — <a href="https://github.com/lexcesar/compounder/blob/main/compounder/agents/adversarial-verifier.md">agents/adversarial-verifier.md</a>.</p>
+		<p class="plate__note" data-reveal>Illustrative run. The verdict format is the agent’s real return contract — <a href="https://github.com/lexcesar/axia-compounder/blob/main/compounder/agents/adversarial-verifier.md">agents/adversarial-verifier.md</a>.</p>
 
 		<blockquote class="quote" data-reveal>
 			<p>Taking the claimant’s word for it — not even when it was a bigger model, not even when it was you in another round.</p>
-			<cite>Prohibitions · <a href="https://github.com/lexcesar/compounder/blob/main/compounder/agents/adversarial-verifier.md">adversarial-verifier.md</a></cite>
+			<cite>Prohibitions · <a href="https://github.com/lexcesar/axia-compounder/blob/main/compounder/agents/adversarial-verifier.md">adversarial-verifier.md</a></cite>
 		</blockquote>
 	</div>
 </section>
@@ -324,7 +324,7 @@
 		<p class="section__lede" data-reveal>Same philosophy — each unit of work should make the next one easier. Different engineering underneath, because the original targets the lowest common denominator across platforms and assumes the biggest model is doing the work. Most of the work is done by Sonnet.</p>
 
 		<figure class="diagram diagram--paper" data-anim>
-			<svg class="bars" viewBox="0 0 960 250" role="img" aria-label="Skill length in lines. A compound-engineering skill: 400 to 800 lines. A compounder skill: under a hundred on average. The original learning-capture skill: 727 lines. compounder's /compound: 94 lines.">
+			<svg class="bars" viewBox="0 0 960 250" role="img" aria-label="Skill length in lines. A compound-engineering skill: 400 to 800 lines. A axia-compounder skill: under a hundred on average. The original learning-capture skill: 727 lines. axia-compounder's /compound: 94 lines.">
 				<text class="bars__label" x="0" y="44">A SKILL IN COMPOUND-ENGINEERING</text>
 				<rect class="bars__bar bars__bar--range" x="330" y="30" width="620" height="18" style="--i:0"/>
 				<rect class="bars__bar bars__bar--ink" x="330" y="30" width="310" height="18" style="--i:0"/>
@@ -348,7 +348,7 @@
 		<div class="compare-wrap" data-reveal>
 			<table class="compare">
 				<thead>
-					<tr><th scope="col">compound-engineering</th><th scope="col">compounder</th><th scope="col">Why</th></tr>
+					<tr><th scope="col">compound-engineering</th><th scope="col">axia-compounder</th><th scope="col">Why</th></tr>
 				</thead>
 				<tbody>
 					<tr>
@@ -453,11 +453,11 @@
 		<h2 class="section__title" data-reveal>Two lines in Claude Code. Nothing to configure.</h2>
 
 		<div class="cmd" data-reveal>
-			<code class="cmd__text" id="cmd-1">/plugin marketplace add lexcesar/compounder</code>
+			<code class="cmd__text" id="cmd-1">/plugin marketplace add lexcesar/axia-compounder</code>
 			<button class="cmd__copy" type="button" data-mag data-copy="cmd-1">Copy</button>
 		</div>
 		<div class="cmd" data-reveal>
-			<code class="cmd__text" id="cmd-2">/plugin install compounder</code>
+			<code class="cmd__text" id="cmd-2">/plugin install axia-compounder</code>
 			<button class="cmd__copy" type="button" data-mag data-copy="cmd-2">Copy</button>
 		</div>
 
@@ -466,7 +466,7 @@
 		<div class="install__aside" data-reveal>
 			<h3 class="install__asidetitle">Pairs with the starter kit</h3>
 			<p class="install__asidebody">The same repository carries a method kit — <code>CLAUDE.md</code>, <code>AUTONOMY.md</code>, <code>/retro</code>, twelve mentor guides, the fifteen avatars. The kit teaches how to think; the plugin is the execution rail. When the kit’s files exist, the skills obey them: <code>/lfg</code> respects the AUTONOMY.md zones, <code>/compound</code> uses <code>/retro</code>’s routing table. Without them, the plugin runs on its own with safe defaults.</p>
-			<a class="install__asidelink" href="https://github.com/lexcesar/compounder#readme">Read the kit ↗</a>
+			<a class="install__asidelink" href="https://github.com/lexcesar/axia-compounder#readme">Read the kit ↗</a>
 		</div>
 	</div>
 </section>
@@ -475,11 +475,11 @@
 
 <footer class="footer">
 	<div class="footer__inner">
-		<p class="footer__line">compounder · MIT · Alexander Cesar + Claude Fable 5 · designed &amp; built by hand, verified by a tribunal</p>
+		<p class="footer__line">axia-compounder · MIT · Alexander Cesar + Claude Fable 5 · designed &amp; built by hand, verified by a tribunal</p>
 		<nav class="footer__links" aria-label="Footer">
-			<a href="https://github.com/lexcesar/compounder">GitHub ↗</a>
+			<a href="https://github.com/lexcesar/axia-compounder">GitHub ↗</a>
 			<a href="changelog/">Changelog</a>
-			<a href="https://github.com/lexcesar/compounder/blob/main/LICENSE">License ↗</a>
+			<a href="https://github.com/lexcesar/axia-compounder/blob/main/LICENSE">License ↗</a>
 			<a href="https://alexcesar.com">alexcesar.com ↗</a>
 		</nav>
 	</div>
