@@ -22,11 +22,5 @@
 		"rules": ["settings-file", "agent-file", "hook", "shell-command"],
 		"text": [".claude/settings.json", "settings.json", ".env", "CLAUDE.md", "PreToolUse", "\"hooks\":", "\"command\":", "python3 scripts/hooks/protect_migrations.py", "rm -rf", "git push"],
 		"reason": "The format /guardrails copies: deny, ask and allow patterns that stop these commands, and the optional hook recipe. The plugin runs none of it."
-	},
-	{
-		"file": "skills/review/SKILL.md",
-		"rules": ["address-like-code"],
-		"text": ["LENSES.map"],
-		"reason": "Array method in the script skeleton of the ultra mode. The portal says web addresses don't stop a new plugin."
 	}
 ]

@@ -45,6 +45,10 @@ class RefusedVersions(unittest.TestCase):
 		agent_files = sorted({name for name, _, rule, _ in refused("b6ec1fa") if rule == "agent-file"})
 		self.assertEqual(set(agent_files[:5]), listed)
 
+	def test_3_0_1_matches_only_the_four_files_the_portal_listed(self):
+		listed = {"README.md", "skills/compound/SKILL.md", "skills/guardrails/SKILL.md", "skills/guardrails/reference.md"}
+		self.assertEqual({name for name, _, _, _ in refused("583f554")}, listed)
+
 
 class TextRules(unittest.TestCase):
 	# The examples the portal gives in its findings, and their neighbours.
