@@ -11,8 +11,8 @@ on that merge commit. To try unreleased work locally, run `claude --plugin-dir .
 1. Branch from `main` and open a PR into `main`. The **Check plugin** workflow runs the directory
    checks that work offline (`claude plugin validate --profile directory --strict`), a check for
    everything the directory has refused so far (`.github/scripts/check-directory-policy.py`), the
-   changelog tests and a site stamp dry run. Text the plugin needs and the directory refuses goes in
-   `.github/directory-exceptions.json` with its reason.
+   changelog tests and a site stamp dry run. Text the directory refuses is
+   rewritten or removed; `.github/directory-exceptions.json` stays empty.
 2. If the PR touches `compounder/`, also run the directory's own Validate on the PR branch: in
    claude.ai/directory/manage, Submit new → Plugin bundle → Source, path `compounder`, Branch or tag
    = the PR branch → Validate, then Start over without saving. The portal runs checks the CLI does
@@ -34,6 +34,15 @@ on that merge commit. To try unreleased work locally, run `claude --plugin-dir .
 One version per release, never one per fix: iterate on the PR branch until the portal's Validate
 is clean, then release once.
 
+## When the directory refuses a version
+
+Never appeal and never reply to Anthropic. A refusal is a defect in the plugin:
+
+1. Read the finding in the portal and open the text it points at.
+2. Understand why it was refused: what the skill does, not only which word matched.
+3. Fix the cause, record the refusal below, and extend the check so it fails here first.
+4. Release a new version and submit it.
+
 ## Refusals so far
 
 The directory checks its policy only after submission. Neither `claude plugin validate` nor the
@@ -47,10 +56,9 @@ refusal, and extend `check-directory-policy.py` and its tests so the same one fa
 | 2026-11-09 | 2.7.4 (`21073db`) | "Frontmatter keys outside the allowed list accepted only from Verified organizations" (`LOCAL_CODE_FRONTMATTER_KEY`) | 2.7.5 dropped `agent` from `work-fork` | CLI; Validate shows it only as a note |
 | 2026-12-09 | 2.7.5 (`deec739`) | "Scan passed, but this version doesn't meet directory policy". The reason was not recorded; the submission's open finding was the name below | The rename in 3.0.0 | CLI; Validate showed a policy hold, "Name may be confused with an existing listing" |
 | 2026-12-17 | 3.0.0 (`b6ec1fa`), first submission | "Name is too close to another name", matched `ankitkr3/compounded`; "Name isn't the one you submitted" | A new submission under the new name. Before a version is live, the name stays as submitted | CLI and Validate |
-| 2026-12-17 | 3.0.0 (`b6ec1fa`), new submission | "Commands in the plugin's text" and "Files with commands or web addresses", both for "settings, credentials, hooks, or agents" in `CHANGELOG.md`, `README.md`, `agents/tests-reviewer.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` | 3.0.1 removed what the plugin doesn't need. What it needs is in the exceptions file and goes in an appeal | CLI and Validate |
-| 2026-12-17 | 3.0.1 (`583f554`) | The same two findings, now only for `README.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` and `skills/guardrails/reference.md`: the files in the exceptions list | Open: needs an appeal | CLI and Validate |
+| 2026-12-17 | 3.0.0 (`b6ec1fa`), new submission | "Commands in the plugin's text" and "Files with commands or web addresses", both for "settings, credentials, hooks, or agents" in `CHANGELOG.md`, `README.md`, `agents/tests-reviewer.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` | 3.0.1 removed what the plugin doesn't need. The rest was appealed instead of fixed | CLI and Validate |
+| 2026-12-17 | 3.0.1 (`583f554`) | The same two findings, now only for `README.md`, `skills/compound/SKILL.md`, `skills/guardrails/SKILL.md` and `skills/guardrails/reference.md`: the files in the exceptions list | The appeal was refused on 2026-12-28 (CASE-E9FC5D2B): the policy grants no exceptions, and no skill may write to instructions, memory or settings before a yes. 3.0.2 hands that text to the user and drops the names | CLI and Validate |
 
 The last two are a word match. The portal lists at most five files: the five of 3.0.0 are the first
 five, in alphabetical order, that named `CLAUDE.md`. `claude plugin validate` advises adding an
-install line to the plugin's README; the directory refuses that line. An appeal covers one version and a new
-commit replaces it, so release first and appeal after the refusal.
+install line to the plugin's README; the directory refuses that line.
