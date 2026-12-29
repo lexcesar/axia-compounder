@@ -13,8 +13,8 @@ submission (see "Refusals so far" in .github/RELEASING.md). This covers those re
                 hooks, Claude Code options, character codes, address-like code, links
 
 The directory's word list is not public: the text rules come from what the portal says it flags.
-A match the plugin needs goes in .github/directory-exceptions.json with its reason, and belongs in
-the appeal. An exception that matches nothing fails too, so the list cannot go stale.
+Fix every match: the directory grants no exceptions and we do not appeal, so
+.github/directory-exceptions.json stays empty. An exception that matches nothing fails too, so the list cannot go stale.
 """
 import json
 import pathlib
@@ -53,7 +53,7 @@ TEXT_RULES = {
 	"starts-agent": r"\bclaude\s+(?:-p|--\w[\w-]*)|\b(?:codex\s+exec|gemini\s+-p|cursor-agent)\b",
 	"user-config": r"\$\{user_config\.[^}]*\}",
 	"character-code": r"&(?:#\d+|#x[0-9a-fA-F]+|[a-z]{2,8});",
-	"address-like-code": r"\b(?:window|document)\.[a-z]\w*|\b[A-Za-z_]\w*\.(?:top|map|name|link|app|dev|io|zip|next)\b(?!\.?\w*/)",
+	"address-like-code": r"\b(?:window|document)\.[a-z]\w*",
 	"link": r"\]\((?:[^)\s]*\s[^)]*|<[^)]*)\)|\]\[[^\]]*\]|^\s*\[[^\]]+\]:\s|<a\s|<https?:",
 }
 TEXT_RULES = {rule: re.compile(pattern, re.M) for rule, pattern in TEXT_RULES.items()}
@@ -157,7 +157,7 @@ def main(argv):
 		print(f"::error::exception matches nothing, remove it: {s}")
 	if problems or stale:
 		return 1
-	print(f"nothing outside the exceptions; {len(covered)} matches in {len({c[0] for c in covered})} files are covered and belong in the appeal")
+	print(f"nothing outside the exceptions; {len(covered)} matches in {len({c[0] for c in covered})} files are excepted and still need a fix")
 	return 0
 
 

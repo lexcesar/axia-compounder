@@ -42,7 +42,7 @@ is done in the phase that needs it and flows into the next.
 | `/btw <message>` | Mid-work aside: recorded, classified, without derailing |
 | `/goal <goal> \| status \| done` | The WHAT as a contract: `docs/goals/ACTIVE.md` with checkable acceptance criteria, then hands off to `/plan` or `/work` |
 | `/handoff [context]` | Handoff document for the next session: state with evidence, next step executable in 1 minute, traps |
-| `/guardrails [area]` | 7-question interview → layered limits: tool permissions, invariants in the project's instructions, AUTONOMY.md zones, optional hook |
+| `/guardrails [area]` | 7-question interview → layered limits, drafted for you to paste: tool permissions, invariants for the project's instructions, AUTONOMY.md zones |
 | `/council <dilemma>` | Council of 15 avatars for life/project/venture decisions: 4 voices with one guaranteed contrarian, tension mapped; project `avatars/` overrides the bundled set |
 
 Typical flow: `/goal` → `/brainstorm` → `/plan` → `/work` → `/simplify` → `/review` → `/compound`;
@@ -66,8 +66,8 @@ Recommended line in the project's instructions:
 ## What it runs, writes, and sends
 
 - **Code:** none. The plugin is Markdown and JSON only: no hook, no script, no program. Nothing in it contacts a server or reads a credential.
-- **Files the skills write, all inside your project:** Markdown under `docs/plans/`, `docs/solutions/`, `docs/decisions/`, `docs/goals/` and `docs/handoffs/`; `BTW.md`, `CONCEPTS.md` and the project's `memory/` with its `MEMORY.md` index; rule lines in the project's `CLAUDE.md` from `/compound`; and one HTML page, `docs/onboarding/explainer.html`, from `/compound explainer`.
-- **Permissions:** `/guardrails` proposes changes to the project's `.claude/settings.json` permissions, `CLAUDE.md` and `AUTONOMY.md`, and a hook of your own if you ask for that layer. It shows every diff first and applies nothing until you approve it. No other skill touches permission settings.
+- **Files the skills write, all inside your project:** Markdown under `docs/plans/`, `docs/solutions/`, `docs/decisions/`, `docs/goals/` and `docs/handoffs/`; `BTW.md` and `CONCEPTS.md`; and one HTML page, `docs/onboarding/explainer.html`, from `/compound explainer`. `/compound` shows the exact text of each lesson and waits for your yes before it writes.
+- **Files the skills never write:** your project's instructions, its memory, `AUTONOMY.md` and your permission rules. `/compound` and `/guardrails` give you the text for those, and you add it yourself.
 
 ## Anatomy
 

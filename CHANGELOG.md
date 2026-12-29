@@ -2,6 +2,14 @@
 
 What changed in each release of the axia-compounder plugin, written for the people who use it. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.2] — 2026-12-29
+### Changed
+- `/compound` shows the exact text of every lesson and waits for your yes before writing. Until now it applied rules about its own behavior first and told you afterwards.
+- `/compound` no longer writes to your project's instructions or memory. It gives you the lines to paste.
+- `/guardrails` no longer edits permission rules, project instructions or `AUTONOMY.md`. It gives you one block per destination to paste.
+### Removed
+- The sample hook in the `/guardrails` reference.
+
 ## [3.0.1] — 2026-12-17
 ### Changed
 - Text the plugin doesn't need to work is gone, because the plugin directory refuses it: install steps, package manager names and sample commands. Skills that only read your project's instructions say so without naming the file. `/compound` and `/guardrails` still name the files they write, and every skill does what it did in 3.0.0.
