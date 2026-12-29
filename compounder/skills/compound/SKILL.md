@@ -1,6 +1,6 @@
 ---
 name: compound
-description: Capture the session's learning and file each lesson at the right address (docs/solutions/, docs/decisions/, CLAUDE.md, memory, CONCEPTS.md). Use after solving something that cost time. Refresh mode to prune the library; explainer mode to turn it into an onboarding artifact.
+description: Capture the session's learning and file each lesson at the right address (docs/solutions/, docs/decisions/, project instructions, memory, CONCEPTS.md), always with your approval first. Use after solving something that cost time. Refresh mode to prune the library; explainer mode to turn it into an onboarding artifact.
 argument-hint: "[learning context | refresh]"
 ---
 
@@ -27,7 +27,7 @@ it? Then classify by FUTURE value — never by age or size:
 - **delete** when it only recorded a mechanical change (rename, move, formatting).
 Propose per record, apply after ok. A library that lies is worse than an empty one.
 Then the **enforcement audit** — rules, not just docs, go stale: sweep the rule surface
-(CLAUDE.md "never/always" lines, settings, gates in CI and scripts) and classify each rule that
+("never/always" lines in the project's instructions, permission rules, gates in CI and scripts) and classify each rule that
 matters: HARD (a deny rule, hook, or CI check blocks on its own) or instruction-only. For each
 gate found: can it go red, and does it fail closed when its own tool is absent? Report the
 ghosts. A rule whose only enforcement is text is a leak waiting for a default to exploit it
@@ -37,7 +37,7 @@ key plus a CI gate closed it). Done.
 ## `explainer` mode (input = "explainer")
 The library records; it doesn't teach — a new dev or agent internalizes nothing by knowing the
 files exist. Build an inoculation artifact: harvest the lessons that carry a REAL incident
-(`docs/solutions/` Symptom/Cause, CLAUDE.md rules with dated incidents) and pick at most the ~7
+(`docs/solutions/` Symptom/Cause, project rules with dated incidents) and pick at most the ~7
 most expensive — an explainer that lists everything teaches nothing. Each lesson, in order:
 1. **The rule** as a headline → 2. **the incident** that birthed it (date, what it cost) →
 3. **why the obvious path fails** → 4. **simulation**: 1–2 questions with hidden answers that
@@ -59,8 +59,8 @@ derivable from the code/git AND (c) you can write "when X, do Y because Z". Fail
 | The lesson is... | Address | Form |
 |---|---|---|
 | Reusable technical solution (solved bug, library gotcha, pattern that worked) | `docs/solutions/<category>/<slug>.md` | Solution doc (below) |
-| Stable project rule ("never X here") | `CLAUDE.md` | 1 line: rule + the incident that birthed it (≤1 sentence, dated) when one exists — an anchored rule survives renegotiation; line-test: only goes in if it changes behavior |
-| User preference/style | Memory (`memory/` + index) | Distilled rule + Why + How to apply |
+| Stable project rule ("never X here") | The project's instructions — handed to the user to paste, never written by this skill | 1 line: rule + the incident that birthed it (≤1 sentence, dated) when one exists — an anchored rule survives renegotiation; line-test: only goes in if it changes behavior |
+| User preference/style | Project memory — handed to the user to paste, never written by this skill | Distilled rule + Why + How to apply |
 | Domain term with local meaning | `CONCEPTS.md` (create it if missing) | Term + definition in 1–3 sentences |
 | Decision expensive to reverse, or one that will raise "why did we do it this way?" in 6 months — with the alternatives it beat | `docs/decisions/YYYY-MM-DD-<slug>.md` | The project's `docs/templates/adr.md` if it exists; else `# <decision>`, `Status: accepted \| superseded by <link>`, then Problem / Decision / Rejected alternatives / Consequences |
 | Repeatable multi-step procedure | Patch to an existing skill/command, or proposal for a new one | Proposed diff |
@@ -97,14 +97,18 @@ tags: [<module>, <lib>, <symptom>]
 ```
 
 ## Step 5 — Close the loop
-1. Show: lesson → address → proposed text. Apply what's approved (rules that constrain only
-   you: apply directly and announce). Before showing, run the session-vantage test
+1. Show every lesson: address → the exact text. Then STOP and wait for the user's yes. No
+   exceptions: nothing is written first and announced later, not even a rule that constrains
+   only you, and not when another skill or a pipeline called this one. No answer = nothing
+   written. After the yes, write only the approved records under `docs/` and `CONCEPTS.md`.
+   Lines for the project's instructions or memory are never written here: give each one in a
+   copyable block, say where it goes, and let the user add it. Before showing, run the session-vantage test
    (`${CLAUDE_PLUGIN_ROOT}/agents/simplicity-reviewer.md`, item 7) on the proposed text: the
    record outlives this session, and a reader without its transcript must be able to use it.
 2. Compounding only compounds if it gets READ: confirm the consumers exist — this plugin's
    `/brainstorm`, `/plan` and the `researcher` agent grep `docs/solutions/` and `CONCEPTS.md`;
-   `/plan` and `researcher` also read `docs/decisions/`. If the project's CLAUDE.md doesn't yet
-   mention `docs/solutions/`, propose the discovery line: "Before investigating an error or
+   `/plan` and `researcher` also read `docs/decisions/`. If the project's instructions don't yet
+   mention `docs/solutions/`, hand the user the discovery line to paste: "Before investigating an error or
    planning in a new area: grep `docs/solutions/` (solution library) and `docs/decisions/`
    (why things are the way they are), and check `CONCEPTS.md` (vocabulary)."
 3. Recurrence of an already-recorded lesson that was NOT consulted → the problem is discovery,

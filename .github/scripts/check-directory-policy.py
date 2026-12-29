@@ -13,8 +13,8 @@ submission (see "Refusals so far" in .github/RELEASING.md). This covers those re
                 hooks, Claude Code options, character codes, address-like code, links
 
 The directory's word list is not public: the text rules come from what the portal says it flags.
-A match the plugin needs goes in .github/directory-exceptions.json with its reason, and belongs in
-the appeal. An exception that matches nothing fails too, so the list cannot go stale.
+Fix every match: the directory grants no exceptions and we do not appeal, so
+.github/directory-exceptions.json stays empty. An exception that matches nothing fails too, so the list cannot go stale.
 """
 import json
 import pathlib
@@ -157,7 +157,7 @@ def main(argv):
 		print(f"::error::exception matches nothing, remove it: {s}")
 	if problems or stale:
 		return 1
-	print(f"nothing outside the exceptions; {len(covered)} matches in {len({c[0] for c in covered})} files are covered and belong in the appeal")
+	print(f"nothing outside the exceptions; {len(covered)} matches in {len({c[0] for c in covered})} files are excepted and still need a fix")
 	return 0
 
 
